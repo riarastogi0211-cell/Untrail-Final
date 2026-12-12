@@ -1062,3 +1062,63 @@
   .welcome__footer { padding-bottom: calc(var(--s-3) + var(--hi-h)); gap: 0; }
   .welcome__footer .link-btn { padding: 8px 12px; }
 }
+
+/* ---- 15 · Ask AI to change your plan (15 idle → 15b typing → 15c updated) ---- */
+.askai {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 52px;
+  padding: 4px 4px 4px var(--s-4);
+  border-radius: var(--ut-radius-full);
+  background: var(--ut-color-bg-subtle);
+  border: 1.5px solid transparent;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.askai.is-focused,
+.askai.has-text {
+  background: var(--ut-color-bg-surface);
+  border-color: var(--ut-color-border-brand);
+}
+.askai__spark {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  color: var(--ut-color-brand);
+}
+.askai__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ut-color-text-primary);
+  outline: none;
+}
+.askai__input::placeholder { color: var(--ut-color-text-tertiary); }
+.askai__btn {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ut-radius-full);
+  color: var(--ut-color-icon-default);
+}
+.askai__btn svg { width: 22px; height: 22px; }
+.askai__btn:focus-visible { outline: 2px solid var(--ut-color-border-brand); outline-offset: 2px; }
+.askai__btn--send {
+  display: none;
+  background: var(--ut-color-bg-brand);
+  color: var(--ut-color-icon-on-brand);
+}
+.askai__btn--send svg { transform: rotate(180deg); }
+.askai.has-text .askai__btn--send { display: inline-flex; }
+.askai.has-text .askai__btn:not(.askai__btn--send) { display: none; }
+.askai.is-busy .askai__btn--send { opacity: 0.6; pointer-events: none; }
+.askai.is-busy .askai__spark { animation: askai-pulse 0.9s ease-in-out infinite; }
+@keyframes askai-pulse { 50% { transform: scale(1.25); opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) { .askai.is-busy .askai__spark { animation: none; } }

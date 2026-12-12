@@ -41,7 +41,7 @@ The splash now auto-advances (~2.5s) into the onboarding flow:
 
 | # | Figma frame | Screen |
 | - | ----------- | ------ |
-| 1 | `Screen · 01 Welcome` | Brand header, hero photo, value props, **Get started** + sign-in link |
+| 1 | `Screen · 01 Welcome` | Brand header, hero photo, 3 value props with matching icons (₹ · calendar · chat), **Get started** + sign-in link |
 | 2 | `Screen · 02 Starting city` | Step 1 — current-location CTA, live city search, popular-city list |
 | 3 | `Screen · 02b About you` | Step 2 — "get away" option grid (single), company chips (single), **Skip** |
 | 4 | `Screen · 03 Weekend vibe` | Step 3 — 8 photo tiles, multi-select **up to 3** |
@@ -62,8 +62,8 @@ chips, selection cards/tiles (`#eef7f4` subtle bg, `#0f6e5c` brand border),
   ₹3–6k · Bus + Train · A mix) so each step starts valid.
 - Back / Skip / Continue wired through the router with slide transitions;
   choices persist via `store.js` (localStorage + in-memory fallback).
-- Final **See my weekend profile** marks onboarding complete and toasts
-  "coming soon" (the weekend-profile flow is the next one to build).
+- Step 4 asks how you get there: Bus · Train · Flight · Own car (multi-select).
+- Final **Show my weekends** marks onboarding complete and goes straight to Home.
 
 **Real imagery** lives in `assets/photos/` (welcome hero + 8 vibe photos,
 pulled from the Figma frames). Icons remain inline SVG — no icon assets.
@@ -71,17 +71,16 @@ pulled from the Figma frames). Icons remain inline SVG — no icon assets.
 > Layout and content of all five screens are untouched — only turned into a
 > live app.
 
-### Flow 3 · Profile → Home → Planning (5 screens) — connected to onboarding
+### Flow 3 · Home → Planning (4 screens) — connected to onboarding
 
-Onboarding's **See my weekend profile** now leads straight into:
+Onboarding's **Show my weekends** leads straight to Home (the old Weekend profile screen was removed):
 
 | # | Figma frame | Screen |
 | - | ----------- | ------ |
-| 1 | `Screen · 05 Weekend profile` | Green **persona card** ("Hills & Café Explorer"), 3 matched picks, **Your answers** card (Edit → back to the wizard), Save / Continue-without-account |
-| 2 | `Screen · 06 Save your profile` | **Bottom sheet** — phone field (+91), Get OTP, Continue with Google, Maybe later, terms |
-| 3 | `Screen · 07 Home` | AI-glow gradient header, location + bell, **AI composer** (prompt, mic, preference chips, Plan it for me), Try-asking chips, **Hidden gems** reel cards, long-weekend nudge, **Picks** with weather tags, **bottom tab bar** |
-| 4 | `Screen · 08 Trip details` | **Bottom sheet** — When chips, Who's-coming **stepper**, Budget chips, Find my weekends |
-| 5 | `Screen · 09 Planning (live)` | Animated **progress bar + live checklist** (routes → weather → reviews), ~4s, then → results (next flow) |
+| 1 | `Screen · 06 Save your answers` | Optional **bottom sheet** that slides up over Home after onboarding — phone field (+91), Get OTP, Continue with Google, Maybe later, terms |
+| 2 | `Screen · 07 Home` | AI-glow gradient header, location + bell, **AI composer** (prompt, mic, preference chips, Plan it for me), Try-asking chips, **Hidden gems** reel cards, long-weekend nudge, **Picks** with weather tags, **bottom tab bar** |
+| 3 | `Screen · 08 Trip details` | **Bottom sheet** — When chips, Who's-coming **stepper**, Budget chips, Find my weekends |
+| 4 | `Screen · 09 Planning (live)` | Animated **progress bar + live checklist** (routes → weather → reviews), ~4s, then → results (next flow) |
 
 **New design-system components** (all in `components.js` / `components.css`):
 reusable **bottom sheet** (backdrop dim, grabber, Escape + backdrop-tap
@@ -149,9 +148,10 @@ option rows — on the Flow-4 tokens (success + gem colours, H3, Data/Price).
 
 | # | Figma frame(s) | Screen / state |
 | - | -------------- | -------------- |
-| 1 | `15 Weekend plan` | Trip summary, refine chips, day-by-day **timeline** (Fri night → Sat → Sun), Swap on activities / Change on transport & stay, Add a stop, price bar |
+| 1 | `15 Weekend plan` | Trip summary, **✦ Ask AI to change your plan** bar (mic), quick-suggestion chips, day-by-day **timeline** (Fri night → Sat → Sun), Swap on activities / Change on transport & stay, Add a stop, price bar |
 | 2 | `16 Swap a stop` | **Sheet** of ideas for the same slot with price-delta tags, Move to Sunday, Remove from plan |
 | 3 | `17 Plan updated` | Swapped stop highlighted (✓ Updated, green rail dot) + **toast with Undo** |
+| 3b | `15b Edit with AI · typing` → `15c Plan updated by AI` | Type (or tap a chip) e.g. "make Saturday more relaxed" → Saturday's walk becomes **Sleep in + café breakfast** with an **Updated by AI** tag + toast "Saturday morning is now relaxed · Undo" |
 | 4 | `19 Saved — share with your group` | Success check, trip card with leave-by reminder, "planned in 2 min" tip, Share / View full plan |
 | 5 | `15 Weekend plan · saved` + `15 Share your plan` | Read-only plan with a **Replan** nudge; share sheet (WhatsApp · Copy link · More apps) |
 | 6 | `20 My Trips` (+ shared / link copied / other app, Ideas, Ideas · just saved, Ideas · empty, Past) | **Upcoming · Ideas · Past** tabs, rain nudge, "We picked" waiting row, drafts, hearted ideas with un-heart + Undo, **empty state**, past trip |
@@ -166,7 +166,7 @@ option rows — on the Flow-4 tokens (success + gem colours, H3, Data/Price).
 
 ### Also added (from the design system, not the flow frames)
 
-- **Phone validation + OTP step** in the Save-profile sheet, built from the DS
+- **Phone validation + OTP step** in the Save-your-answers sheet, built from the DS
   "Invalid phone" and "Wrong OTP" patterns: 10 digits starting 6–9, inline
   error, six-box OTP (paste / auto-advance / backspace), resend countdown.
   Prototype accepts any 6 digits.
