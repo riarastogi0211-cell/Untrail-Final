@@ -662,7 +662,8 @@ function openSaveSheet(router) {
 export function Home(params, router) {
   if (params && params.askSave) {
     params.askSave = false; // show once; going back to Home later won't reopen it
-    if (!store.get("accountSaved")) setTimeout(() => openSaveSheet(router), 350);
+    // Always offer it after onboarding (a prototype reviewer may have saved or skipped it on an earlier visit).
+    setTimeout(() => openSaveSheet(router), 350);
   }
   const screen = el("section", { class: "screen-home", dataset: { sb: "home" } });
   // Figma "AI glow (decorative)" — the exact asset, behind the status bar, fixed while content scrolls
