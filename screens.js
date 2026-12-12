@@ -41,8 +41,6 @@ import {
   transportOptions,
   offbeatOptions,
   persona,
-  profilePicks,
-  answerTags,
   home,
   tripDetails,
   planning,
@@ -143,14 +141,13 @@ export function Welcome(_params, router) {
       el("img", { src: welcome.hero, alt: "A misty Himalayan hill town at sunrise" }),
     ]),
     el("h1", { class: "t-h1 welcome__title", text: welcome.heading }),
-    el("p", { class: "t-body-lg welcome__body", text: welcome.body }),
     el(
       "ul",
       { class: "welcome__list" },
       welcome.bullets.map((b) =>
         el("li", { class: "welcome__bullet" }, [
-          el("span", { class: "welcome__check", html: icons.check }),
-          el("span", { text: b }),
+          el("span", { class: "welcome__check", "aria-hidden": "true", html: icons[b.icon] }),
+          el("span", { text: b.text }),
         ])
       )
     ),
@@ -481,96 +478,34 @@ export function Budget(_params, router) {
       sectionLabel("How offbeat should we go?"),
       offbeatRow,
     ],
-    footer: button("See my weekend profile", {
+    footer: button("Show my weekends", {
       variant: "primary",
       full: true,
       onClick: () => {
         store.set({ onboardingComplete: true });
-        router.go("profile");
+        // Straight to Home; the optional "Save your answers" sheet slides up over it.
+        router.go("home", { askSave: true });
       },
     }),
   });
 }
 
-/* ================================================================ *
- * 05 · Weekend profile
- * ================================================================ */
-export function WeekendProfile(_params, router) {
-  const screen = el("section", { class: "screen-bar" });
-  screen.append(topAppBar({ onBack: () => router.back() }));
-
-  const personaCard = el("div", { class: "persona" }, [
-    el("p", { class: "persona__overline", text: persona.overline }),
-    el("h1", { class: "persona__title", text: persona.title }),
-    el("p", { class: "persona__body", text: persona.body }),
-    el("p", { class: "persona__built" }, [
-      icon("sparkles", "persona__spark"),
-      el("span", { text: persona.builtFrom }),
-    ]),
-  ]);
-
-  const picksGrid = el(
-    "div",
-    { class: "pick3" },
-    profilePicks.map((p) =>
-      el("button", { class: "pick3__item", onClick: () => toast(`${p.name} — why it fits (coming soon)`) }, [
-        el("span", { class: "pick3__photo" }, [el("img", { src: p.img, alt: p.name })]),
-        el("span", { class: "pick3__name", text: p.name }),
-        el("span", { class: "pick3__meta", text: p.meta }),
-      ])
-    )
-  );
-
-  const answersCard = el("div", { class: "answers-card" }, [
-    el("div", { class: "answers-card__head" }, [
-      el("p", { class: "t-title", text: "Your answers" }),
-      el("button", { class: "link-btn link-btn--sm", text: "Edit", onClick: () => router.go("budget", {}, { direction: "back" }) }),
-    ]),
-    el(
-      "div",
-      { class: "answers-card__tags" },
-      answerTags.map((t) => el("span", { class: "tag-neutral", text: t }))
-    ),
-  ]);
-
-  const scroll = el("main", { class: "bar-scroll" }, [
-    personaCard,
-    el("div", { class: "profile-section" }, [
-      el("div", { class: "section-heading" }, [
-        el("p", { class: "t-title-lg", text: "Fits this weekend" }),
-        el("p", { class: "t-caption", text: "Matched to your answers — tap one to see why" }),
-      ]),
-      picksGrid,
-    ]),
-    answersCard,
-  ]);
-
-  const footer = el("div", { class: "bar-footer bar-footer--stack" }, [
-    button("Save & see my picks", { variant: "primary", full: true, onClick: () => openSaveSheet(router) }),
-    button("Continue without an account", { variant: "tertiary", full: true, onClick: () => router.go("home") }),
-  ]);
-
-  screen.append(scroll, footer);
-  return screen;
-}
-
-/* 06 · Save your profile — bottom sheet over the profile screen */
+/* 06 · Save your answers — optional bottom sheet that slides up over Home after onboarding */
 function openSaveSheet(router) {
   const goHome = (msg) => {
     sheet.close();
-    store.set({ accountSaved: true });
+    if (msg) store.set({ accountSaved: true });
     if (msg) toast(msg);
-    router.go("home");
   };
 
-  const sheet = openSheet({ title: "Save your weekend profile", closeButton: true, body: [] });
+  const sheet = openSheet({ title: "Save your answers", body: [] });
   const titleEl = sheet.el.querySelector(".sheet__head h2");
   const bodyEl = sheet.el.querySelector(".sheet__body");
   let phone = "";
 
   /* ---- Step 1 · phone number with validation ---- */
   function showPhoneStep() {
-    titleEl.textContent = "Save your weekend profile";
+    titleEl.textContent = "Save your answers";
     const input = el("input", {
       class: "phone-field__input",
       type: "tel",
@@ -629,7 +564,7 @@ function openSaveSheet(router) {
     input.addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
 
     bodyEl.replaceChildren(
-      el("p", { class: "t-body sheet__lead", text: "Keep your picks, budget and saved places for next time. Takes 10 seconds." }),
+      el("p", { class: "t-body sheet__lead", text: "Keep your budget, picks and saved places for next time. Takes 10 seconds." }),
       field,
       err,
       hint,
@@ -658,7 +593,7 @@ function openSaveSheet(router) {
     );
     const otp = el("div", { class: "otp", role: "group", "aria-label": "6-digit code" }, boxes);
     const verify = button("Verify", { variant: "primary", full: true, onClick: () => {
-      if (code().length === 6) goHome("Profile saved — welcome to untrail");
+      if (code().length === 6) goHome("Answers saved — welcome to untrail");
     }});
     const code = () => boxes.map((b) => b.value).join("");
     const sync = () => {
@@ -724,7 +659,11 @@ function openSaveSheet(router) {
 /* ================================================================ *
  * 07 · Home
  * ================================================================ */
-export function Home(_params, router) {
+export function Home(params, router) {
+  if (params && params.askSave) {
+    params.askSave = false; // show once; going back to Home later won't reopen it
+    if (!store.get("accountSaved")) setTimeout(() => openSaveSheet(router), 350);
+  }
   const screen = el("section", { class: "screen-home", dataset: { sb: "home" } });
   // Figma "AI glow (decorative)" — the exact asset, behind the status bar, fixed while content scrolls
   // (Figma values are 35/35/25% opacity; raised to 60/60/40% to read as vividly as in Figma on screen.)
@@ -1480,13 +1419,66 @@ export function WeekendPlan(params, router) {
         el("button", { class: "btn-small btn-small--ico", onClick: () => router.go("planning") }, [icon("replan", "btn-small__ico"), el("span", { text: "Replan" })]),
       ])
     : el("div", { class: "hscroll plan__refine" },
-        weekendPlan.refine.map((r) =>
-          el("button", { class: "chip chip--prompt", onClick: () => toast(`Making it ${r.toLowerCase()}… (demo)`) }, [
+        weekendPlan.refine.map((r, i) =>
+          el("button", { class: "chip chip--prompt", onClick: () => suggest(weekendPlan.aiPrompts[i]) }, [
             el("span", { class: "chip__plus", text: "+" }),
             el("span", { text: r }),
           ])
         )
       );
+
+  /* 15 · Ask AI bar → 15b typing → 15c plan updated by AI. Swap still lives on each stop. */
+  const askInput = el("input", {
+    class: "askai__input",
+    type: "text",
+    placeholder: "Ask AI to change your plan",
+    "aria-label": "Ask AI to change your plan",
+    enterkeyhint: "send",
+    autocomplete: "off",
+  });
+  const askMic = el("button", { class: "askai__btn", type: "button", "aria-label": "Speak to AI", html: icons.mic, onClick: () => toast("Voice input — coming soon") });
+  const askSend = el("button", { class: "askai__btn askai__btn--send", type: "submit", "aria-label": "Send to AI", html: icons.arrowLeft });
+  const askBar = el("form", { class: "askai", role: "search", "aria-label": "Edit plan with AI" }, [
+    icon("sparkle", "askai__spark"),
+    askInput,
+    askMic,
+    askSend,
+  ]);
+  const syncAsk = () => askBar.classList.toggle("has-text", askInput.value.trim().length > 0);
+  askInput.addEventListener("input", syncAsk);
+  askInput.addEventListener("focus", () => askBar.classList.add("is-focused"));
+  askInput.addEventListener("blur", () => askBar.classList.remove("is-focused"));
+  askBar.addEventListener("submit", (e) => { e.preventDefault(); askAI(askInput.value.trim()); });
+
+  function suggest(prompt) {
+    askInput.value = prompt;
+    syncAsk();
+    askInput.focus();
+  }
+
+  function askAI(prompt) {
+    if (!prompt) { askInput.focus(); return; }
+    askBar.classList.add("is-busy");
+    askInput.blur();
+    setTimeout(() => {
+      askBar.classList.remove("is-busy");
+      const edit = weekendPlan.aiEdits.find((x) => x.match.test(prompt));
+      if (!edit) { toast("Demo: try “make Saturday more relaxed”"); return; }
+      const before = JSON.parse(JSON.stringify(days));
+      days.forEach((d) => d.stops.forEach((x) => { delete x.updated; delete x.updatedBy; }));
+      const target = days.flatMap((d) => d.stops).find((x) => x.id === edit.stopId);
+      if (!target) { toast("That stop isn’t in your plan any more"); return; }
+      Object.assign(target, edit.change, { updated: true, updatedBy: "ai" });
+      savePlan(days);
+      askInput.value = "";
+      syncAsk();
+      render();
+      timeline.querySelector(".tstop__card.is-updated")?.scrollIntoView({ block: "center", behavior: "smooth" });
+      toast(edit.toast, {
+        action: { label: "Undo", onClick: () => { days = before; savePlan(days); render(); toast("Change undone"); } },
+      });
+    }, 900);
+  }
 
   const timeline = el("div", { class: "plan__timeline" });
   let days = getPlan();
@@ -1516,7 +1508,7 @@ export function WeekendPlan(params, router) {
     const card = el("div", { class: `tstop__card${isUpdated ? " is-updated" : ""}` }, [
       el("span", { class: "tstop__tile", html: icons[s.icon] || icons.walk }),
       el("div", { class: "tstop__text" }, [
-        isUpdated ? tag("Updated", { tone: "success", icon: "check" }) : null,
+        isUpdated ? tag(s.updatedBy === "ai" ? "Updated by AI" : "Updated", { tone: "success", icon: "check" }) : null,
         el("p", { class: "tstop__time", text: s.time }),
         el("p", { class: "tstop__title", text: s.title }),
         el("p", { class: "tstop__sub", text: s.sub }),
@@ -1569,7 +1561,7 @@ export function WeekendPlan(params, router) {
       btn.addEventListener("click", () => {
         const o = ideas[i];
         commit(() => {
-          days.forEach((d) => d.stops.forEach((x) => delete x.updated));
+          days.forEach((d) => d.stops.forEach((x) => { delete x.updated; delete x.updatedBy; }));
           const target = days[dayIndex].stops.find((x) => x.id === stop.id);
           Object.assign(target, { title: o.short, sub: o.sub, icon: o.icon, updated: true });
         }, o.toast);
@@ -1601,7 +1593,7 @@ export function WeekendPlan(params, router) {
 
   render();
 
-  const scroll = el("main", { class: "bar-scroll plan__scroll" }, [summary, refine, timeline]);
+  const scroll = el("main", { class: "bar-scroll plan__scroll" }, saved ? [summary, refine, timeline] : [summary, askBar, refine, timeline]);
   const footer = saved
     ? priceBar({
         price: weekendPlan.price,
@@ -2141,7 +2133,7 @@ export function Me(_params, router) {
       el("p", { class: "t-title-lg", text: p.name }),
       el("p", { class: "me-card__persona" }, [icon("sparkles", "me-card__spark"), el("span", { text: persona.title })]),
     ]),
-    el("button", { class: "btn-small", text: "Edit", onClick: () => router.go("profile") }),
+    el("button", { class: "btn-small", text: "Edit", onClick: () => router.go("budget") }),
   ]);
 
   const free = el("div", { class: "nudge" }, [
@@ -2196,7 +2188,6 @@ export const routes = {
   about: AboutYou,
   vibe: WeekendVibe,
   budget: Budget,
-  profile: WeekendProfile,
   home: Home,
   planning: Planning,
   top3: Top3,

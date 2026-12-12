@@ -24,12 +24,10 @@ export const splashTimeline = {
 
 export const welcome = {
   heading: "Your weekend, planned in 60 seconds",
-  body:
-    "Answer 4 quick, tap-only steps. We find places you can actually reach this weekend — with real timings, stays and costs.",
   bullets: [
-    "Real prices and timings from your city",
-    "Only places that work for 2–3 days",
-    "Share the plan with friends on WhatsApp",
+    { icon: "rupee", text: "Real prices and timings from your city" },
+    { icon: "calendar", text: "Only places that work for 2–3 days" },
+    { icon: "chat", text: "Share the plan with friends on WhatsApp" },
   ],
   hero: "welcome-hero.jpg",
 };
@@ -68,7 +66,7 @@ export const VIBE_LIMIT = 3;
 export const budgetOptions = ["Under ₹3k", "₹3–6k", "₹6–10k", "₹10k+"];
 export const budgetHint =
   "Most people from Delhi spend ₹3–6k each on a 2-day hill trip — that covers bus, stay and food.";
-export const transportOptions = ["Bus", "Train", "Own car"];
+export const transportOptions = ["Bus", "Train", "Flight", "Own car"];
 export const offbeatOptions = ["Famous spots", "A mix", "Mostly hidden gems"];
 
 /* ---------------- Flow 3 · Profile → Home → Planning ---------------- */
@@ -322,6 +320,17 @@ export const weekendPlan = {
   dates: "Fri 24 – Sun 26 Oct · 4 friends",
   budget: "₹3,800 each · within budget",
   refine: ["More relaxed", "Add food", "Cheaper stay"],
+  // Quick-suggestion chips fill the Ask AI bar with these prompts (same order as refine)
+  aiPrompts: ["make Saturday more relaxed", "add more food stops", "find a cheaper stay"],
+  // Prototype "AI": prompt pattern → which stop changes and how
+  aiEdits: [
+    {
+      match: /relax|slow|chill|lazy|sleep/i,
+      stopId: "gilbert",
+      change: { time: "10:30 am", title: "Sleep in + café breakfast", sub: "Relaxed morning · ₹300 less", icon: "walk" },
+      toast: "Saturday morning is now relaxed",
+    },
+  ],
   price: "₹3,800 / person",
   priceSub: "₹15,200 for 4 · see breakdown",
   // type: "transport" → Change, "activity" → Swap
