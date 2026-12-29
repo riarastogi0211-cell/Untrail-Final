@@ -175,7 +175,7 @@ option rows — on the Flow-4 tokens (success + gem colours, H3, Data/Price).
 
 | # | Figma frame | Screen | Reached from |
 | - | ----------- | ------ | ------------ |
-| 1 | `24 Hidden gems feed` | Full-screen **reel feed** (swipe up, snap), For you · Under 6h · Under ₹4k tabs, Save / Ask group / Plan rail, Details + Plan this weekend | **Explore tab**, Home "Hidden gems → See all", Trips empty state |
+| 1 | `24 Hidden gems feed` | Full-screen **reel feed** (swipe up, snap), one personalised **For you** feed based on the onboarding answers (no filter tabs), Save / Ask group / Plan rail, Details + Plan this weekend | **Explore tab**, Home "Hidden gems → See all", Trips empty state |
 | 2 | `25 Hidden gem details` | Place hero (save ♥, 1/12 photos), Our take, **Honest check** vs the famous alternative, route map, traveller review, price bar | Feed "Details", Home gem cards |
 | 3 | `22 Reel check` | **Link checker** (empty → checking → found / not found), feasibility card, Save to Trips, leave-by hint | Home "Check a reel" chip |
 | 4 | `22a Share a reel to untrail` | The phone's own share sheet over a reel; tapping **untrail** opens Reel check with the link already found | Trips → Ideas empty → "How to save a reel from Instagram" |
