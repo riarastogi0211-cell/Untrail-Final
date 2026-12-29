@@ -71,28 +71,11 @@ export const offbeatOptions = ["Famous spots", "A mix", "Mostly hidden gems"];
 
 /* ---------------- Flow 3 · Profile → Home → Planning ---------------- */
 
-export const persona = {
-  overline: "YOU’RE A",
-  title: "Hills & Café Explorer",
-  body:
-    "Calm hill towns with good cafés — famous ones and hidden gems — under ₹6k each, by bus or train from Delhi.",
-  builtFrom: "Built from your 4 answers",
-};
-
-export const profilePicks = [
-  { name: "Kasauli", meta: "5h · ₹3.8k", img: "hills.png" },
-  { name: "Lansdowne", meta: "6h · ₹3.2k", img: "beaches.png" },
-  { name: "Chakrata", meta: "7h · hidden gem", img: "waterfalls.png" },
-];
-
-export const answerTags = ["Hills & cafés", "Weekends", "₹3–6k each", "Bus or train", "4 friends"];
-
 export const home = {
   location: "Delhi NCR",
   greeting: "Good evening, Aarav",
   title: "Where to this weekend?",
   composerPlaceholder: "Describe a weekend or paste a reel link",
-  prefChips: ["This weekend", "4 friends", "₹3–6k each", "Hills · Cafés"],
   tryAsking: ["Check a reel", "Long weekend, 0 leaves", "Under 5h from Delhi", "Waterfalls & forests"],
   gems: [
     { id: "chakrata", name: "Chakrata", meta: "7h · ₹3,500 each", img: "waterfalls.png" },
@@ -100,13 +83,13 @@ export const home = {
     { id: "mukteshwar", name: "Mukteshwar", meta: "8h · ₹4,200 each", img: "beaches.png" },
   ],
   nudge: {
-    title: "Long weekend in 9 days",
+    title: "Long weekend in 10 days",
     sub: "Fri 31 Oct – Sun 2 Nov · 0 leaves needed",
   },
   picks: [
-    { name: "Kasauli", meta: "5h · ₹3,800 · sunny", weather: "16°C sunny", img: "hills.png" },
-    { name: "Lonavala", meta: "2h · ₹2,900 · cafés", weather: "16°C sunny", img: "cafes.png" },
-    { name: "Lansdowne", meta: "6h · ₹3,200 · lake walks", weather: "16°C sunny", img: "beaches.png" },
+    { id: "kasauli", name: "Kasauli", meta: "5h · ₹3,800 · sunny", weather: "16°C sunny", img: "hills.png" },
+    { id: "tijara", gem: true, name: "Tijara Fort", meta: "3h · ₹3,200 · heritage", weather: "26°C sunny", img: "heritage.png" },
+    { id: "lansdowne", name: "Lansdowne", meta: "6h · ₹3,200 · lake walks", weather: "19°C light rain", icon: "cloudRain", img: "beaches.png" },
   ],
   tabs: [
     { id: "home", label: "Home", icon: "home" },
@@ -116,16 +99,8 @@ export const home = {
   ],
 };
 
-export const tripDetails = {
-  title: "Trip details",
-  when: ["This weekend", "Next weekend", "Pick dates"],
-  group: { label: "Friends", sub: "Including you", count: 4 },
-  budget: ["Under ₹3k", "₹3–6k", "₹6–10k"],
-};
-
 export const planning = {
   title: "Finding your weekend",
-  subtitle: "Delhi · Fri 24 – Sun 26 Oct · 4 friends · ₹3–6k each",
   steps: [
     "46 bus & train routes checked",
     "Weather checked in 18 places",
@@ -138,7 +113,11 @@ export const planning = {
 
 export const top3 = {
   statusNote: "18 places checked · every top 3 includes a hidden gem",
-  filters: ["Cheaper", "Closer", "More offbeat"],
+  filters: [
+    { label: "Cheaper", order: ["lansdowne", "chakrata", "kasauli"], note: "Lowest cost first" },
+    { label: "Closer", order: ["kasauli", "lansdowne", "chakrata"], note: "Shortest travel first" },
+    { label: "More offbeat", order: ["chakrata", "lansdowne", "kasauli"], note: "Fewest visitors first" },
+  ],
   places: [
     {
       id: "kasauli",
@@ -147,7 +126,7 @@ export const top3 = {
       badge: { tone: "brand", label: "Best match" },
       transport: { icon: "bus", text: "Bus · 5h overnight · ₹3,800 each" },
       weather: { icon: "sun", text: "16°C sunny · crowd low" },
-      note: "Quiet cafés, fits ₹3–6k, back by Sun 10 pm",
+      note: "Quiet cafés, {budget}, back by Sun 10 pm",
     },
     {
       id: "lansdowne",
@@ -163,7 +142,7 @@ export const top3 = {
       name: "Chakrata",
       img: "waterfalls.png",
       badge: { tone: "gem", label: "Hidden gem", icon: "sparkle" },
-      transport: { icon: "car", text: "Car · 7h · ₹3,500 each" },
+      transport: { icon: "bus", text: "Bus + cab · 7h · ₹3,500 each" },
       weather: { icon: "sun", text: "14°C sunny · crowd very low" },
       note: "Pine forests and falls, far fewer crowds",
     },
@@ -185,7 +164,7 @@ export const comparePairs = {
       { label: "Travel", a: "5h bus", b: "6h bus", win: "a" },
       { label: "Weather", a: "16°C sunny", b: "Light rain", win: "a" },
       { label: "Crowd", a: "Low", b: "Medium", win: null },
-      { label: "Stay from", a: "₹1,400", b: "₹1,200", win: "b" },
+      { label: "Stay a night", a: "₹700", b: "₹600", win: "b" },
     ],
     take: "Pick Kasauli if you want cafés and an easy bus. Pick Lansdowne if budget matters more than food.",
   },
@@ -193,10 +172,10 @@ export const comparePairs = {
     a: comparePlaces.kasauli, b: comparePlaces.chakrata,
     rows: [
       { label: "Cost each", a: "₹3,800", b: "₹3,500", win: "b" },
-      { label: "Travel", a: "5h bus", b: "7h car", win: "a" },
+      { label: "Travel", a: "5h bus", b: "7h bus + cab", win: "a" },
       { label: "Weather", a: "16°C sunny", b: "14°C sunny", win: null },
       { label: "Crowd", a: "Low", b: "Very low", win: "b" },
-      { label: "Stay from", a: "₹1,400", b: "₹1,100", win: "b" },
+      { label: "Stay a night", a: "₹700", b: "₹550", win: "b" },
     ],
     take: "Pick Kasauli for cafés and an easier bus. Pick Chakrata for pine forests and almost no crowds.",
   },
@@ -204,10 +183,10 @@ export const comparePairs = {
     a: comparePlaces.lansdowne, b: comparePlaces.chakrata,
     rows: [
       { label: "Cost each", a: "₹3,200", b: "₹3,500", win: "a" },
-      { label: "Travel", a: "6h bus", b: "7h car", win: "a" },
+      { label: "Travel", a: "6h bus", b: "7h bus + cab", win: "a" },
       { label: "Weather", a: "Light rain", b: "14°C sunny", win: "b" },
       { label: "Crowd", a: "Medium", b: "Very low", win: "b" },
-      { label: "Stay from", a: "₹1,200", b: "₹1,100", win: "b" },
+      { label: "Stay a night", a: "₹600", b: "₹550", win: "b" },
     ],
     take: "Pick Lansdowne to save money and an hour of travel. Pick Chakrata for better weather and real quiet.",
   },
@@ -227,7 +206,7 @@ export const placeDetails = {
     "kasauli-4.png",
   ],
   reasons: [
-    { title: "Fits your ₹3–6k budget", sub: "₹3,800 each for bus, stay and food" },
+    { budget: true, title: "Fits your ₹3–6k budget", sub: "₹3,800 each for bus, stay and food" },
     { title: "Quiet cafés, like your vibe", sub: "Mall Road has 6 cafés, most open by 9 am" },
     { title: "Back by Sunday 10 pm", sub: "Overnight bus both ways, 0 leaves needed" },
   ],
@@ -275,7 +254,7 @@ export const placeDetailsLansdowne = {
   },
   route: { distance: "250 km · 6h drive", via: "Delhi NCR → Lansdowne via Kotdwar", from: "Delhi NCR", to: "Lansdowne" },
   transport: [
-    { icon: "bus", title: "Overnight Volvo · Kashmere Gate", sub: "10:30 pm → 4:00 am · 5h 30m", price: "₹850" },
+    { icon: "bus", title: "Overnight bus · Kashmere Gate", sub: "10:00 pm → 4:00 am · 6h", price: "₹750" },
     { icon: "train", title: "Garhwal Express · to Kotdwar", sub: "10:30 pm → 5:20 am · then 1h cab", price: "₹1,050" },
     { icon: "car", title: "Drive via Meerut & Kotdwar", sub: "6h · tolls ~₹350", price: "₹2,400" },
   ],
@@ -294,7 +273,7 @@ export const groupShare = {
       "B) Lansdowne — ₹3,200 each · 6h bus · light rain",
       "Reply by tonight, 9 pm",
     ],
-    link: "untrail.app/t/k7×2",
+    link: "untrail.app/t/k7x2",
   },
   toggles: [
     { id: "cost", label: "Show cost per person", on: true },
@@ -316,98 +295,28 @@ export const decide = {
 /* ---------------- Flow 5 · The plan, swaps & your trips ---------------- */
 
 export const weekendPlan = {
-  title: "Kasauli weekend",
-  dates: "Fri 24 – Sun 26 Oct · 4 friends",
-  budget: "₹3,800 each · within budget",
   refine: ["More relaxed", "Add food", "Cheaper stay"],
   // Quick-suggestion chips fill the Ask AI bar with these prompts (same order as refine)
   aiPrompts: ["make Saturday more relaxed", "add more food stops", "find a cheaper stay"],
-  // Prototype "AI": prompt pattern → which stop changes and how
-  aiEdits: [
-    {
-      match: /relax|slow|chill|lazy|sleep/i,
-      stopId: "gilbert",
-      change: { time: "10:30 am", title: "Sleep in + café breakfast", sub: "Relaxed morning · ₹300 less", icon: "walk" },
-      toast: "Saturday morning is now relaxed",
-    },
-  ],
-  price: "₹3,800 / person",
-  priceSub: "₹15,200 for 4 · see breakdown",
-  // type: "transport" → Change, "activity" → Swap
-  days: [
-    {
-      label: "FRI NIGHT",
-      stops: [
-        { id: "bus-out", type: "transport", icon: "bus", time: "10:30 pm", title: "Overnight bus", sub: "Kashmere Gate · 5h · ₹850" },
-      ],
-    },
-    {
-      label: "SATURDAY",
-      stops: [
-        { id: "checkin", type: "transport", icon: "bed", time: "6:00 am", title: "Check in · Pine View", sub: "2 nights · ₹1,400/night" },
-        { id: "gilbert", type: "activity", icon: "walk", time: "10:00 am", title: "Gilbert Trail walk", sub: "2 hrs · free · easy" },
-        { id: "lunch", type: "activity", icon: "food", time: "1:30 pm", title: "Lunch on Mall Road", sub: "≈ ₹400 per person" },
-        { id: "sunset", type: "activity", icon: "sun", time: "5:30 pm", title: "Sunset at Sunset Point", sub: "1 hr · 20 min walk" },
-      ],
-    },
-    {
-      label: "SUNDAY",
-      stops: [
-        { id: "breakfast", type: "activity", icon: "coffee", time: "9:00 am", title: "Breakfast at a Mall Road café", sub: "≈ ₹250 per person" },
-        { id: "bus-back", type: "transport", icon: "bus", time: "4:00 pm", title: "Bus back to Delhi", sub: "Reach Kashmere Gate by 10 pm · ₹850" },
-      ],
-    },
-  ],
-};
-
-/* Swap ideas per stop. Gilbert Trail is from the Figma; others are plausible samples. */
-export const swapIdeas = {
-  gilbert: [
-    { title: "Heritage walk & brewery visit", short: "Heritage walk & brewery", sub: "2 hrs · ₹200 each", note: "Popular with friend groups", delta: "+₹200", tone: "neutral", icon: "walk", img: "heritage.png", toast: "Swapped to Heritage walk" },
-    { title: "Church & Mall Road walk", short: "Church & Mall Road walk", sub: "1.5 hrs · free", note: "Easy, great for photos", delta: "₹0", tone: "neutral", icon: "walk", img: "cafes.png", toast: "Swapped to Church & Mall Road walk" },
-    { title: "Sleep in + café breakfast", short: "Sleep in + café breakfast", sub: "Relaxed morning", note: "Best after an overnight bus", delta: "−₹300", tone: "success", icon: "coffee", img: "chill.png", toast: "Swapped to a slow morning" },
-  ],
-  default: [
-    { title: "Picnic at Monkey Point", short: "Picnic at Monkey Point", sub: "2 hrs · ₹100 each", note: "Quiet views — carry snacks", delta: "+₹100", tone: "neutral", icon: "sun", img: "hills.png", toast: "Swapped to Monkey Point picnic" },
-    { title: "Café hop on Upper Mall", short: "Café hop on Upper Mall", sub: "1.5 hrs · ≈ ₹350 each", note: "Good for a slow afternoon", delta: "₹0", tone: "neutral", icon: "coffee", img: "cafes.png", toast: "Swapped to a café hop" },
-    { title: "Rest at the homestay", short: "Rest at the homestay", sub: "Free time", note: "Recharge before the evening", delta: "−₹250", tone: "success", icon: "bed", img: "chill.png", toast: "Swapped to rest time" },
-  ],
 };
 
 export const savedTrip = {
-  title: "Your Kasauli weekend is saved",
-  meta: "Fri 24 – Sun 26 Oct · 4 friends · ₹3,800 each",
-  card: {
-    name: "Kasauli weekend",
-    sub: "In 3 days · Fri 24 – Sun 26 Oct · 4 friends",
-    shared: "Shared with Weekend gang",
-    leave: "Leave by 9:45 pm Fri · ISBT Kashmere Gate",
-    img: "hills.png",
-  },
   tip: "Planned in 2 min 10 s — that usually takes 10–15 tabs and an evening.",
 };
 
-export const sharePlan = {
-  heading: "Our Kasauli weekend",
-  lines: ["Fri 24 – Sun 26 Oct · 4 friends", "Overnight bus Fri 10:30 pm · Pine View homestay", "₹3,800 each · within budget"],
-  link: "untrail.app/t/k7×2",
-  options: [
-    { id: "whatsapp", icon: "chat", title: "WhatsApp", sub: "Send to a chat or group", brand: true, toast: "Plan shared on WhatsApp", toastIcon: "checkCircle" },
-    { id: "copy", icon: "copy", title: "Copy link", sub: "Paste it anywhere", toast: "Link copied — paste it anywhere", toastIcon: "copy" },
-    { id: "more", icon: "share", title: "More apps", sub: "Telegram, Instagram, email…", toast: "Plan shared", toastIcon: "checkCircle" },
-  ],
-};
-
 export const myTrips = {
-  rain: { title: "Rain likely Sat afternoon", sub: "Indoor café plan is ready", cta: "Use rain plan" },
+  rain: { title: "Rain likely Sat evening", sub: "An indoor café plan is ready", cta: "Use rain plan" },
   waiting: { title: "Lansdowne vs Chakrata", sub: "Asked on WhatsApp · 1 day ago", cta: "We picked" },
   drafts: [{ title: "Rishikesh · long weekend", sub: "Plan 70% ready · resume where you left", img: "spiritual.png" }],
   ideasNote: "Places you've hearted or saved from reels. We'll tell you when one fits a free weekend.",
   ideas: [
-    { id: "kasol", name: "Kasol, Himachal", sub: "11h from Delhi · best Mar–Jun", tag: { tone: "success", icon: "check", label: "Doable this weekend" }, img: "adventure.png" },
-    { id: "gokarna", name: "Gokarna, Karnataka", sub: "Flight + 1h · best Oct–Mar", tag: { tone: "warning", icon: "alertTriangle", label: "Long weekend only" }, img: "gokarna.png" },
+    { id: "kasol", name: "Kasol, Himachal", sub: "11h from Delhi · best Mar–Jun", tag: { tone: "warning", icon: "calendar", label: "Best for a long weekend" }, img: "adventure.png", long: true,
+      facts: [["bus", "Travel", "11h overnight bus"], ["rupee", "Cost", "₹4,900 each"], ["sun", "Weather", "14°C sunny"]], why: "Riverside cafés and easy walks to Chalal. Too far for a normal weekend, right for three days." },
+    { id: "gokarna", name: "Gokarna, Karnataka", sub: "Flight + 3h cab · best Oct–Mar", tag: { tone: "warning", icon: "alertTriangle", label: "Long weekend only" }, img: "gokarna.png", long: true,
+      facts: [["clockLine", "Travel", "Flight to Goa + 3h cab"], ["rupee", "Cost", "₹11,500 each"], ["sun", "Weather", "31°C clear"]], why: "Quiet beaches joined by a cliff walk. The flight takes most of the budget, so give it three days." },
     { id: "chakrata", name: "Chakrata, Uttarakhand", sub: "7h from Delhi · very few crowds", tag: { tone: "gem", icon: "sparkle", label: "Hidden gem" }, img: "waterfalls.png" },
-    { id: "landour", name: "Landour, Mussoorie", sub: "7h from Delhi · cafés & walks", tag: { tone: "success", icon: "check", label: "Doable this weekend" }, img: "cafes.png" },
+    { id: "landour", name: "Landour, Mussoorie", sub: "7h from Delhi · cafés & walks", tag: { tone: "success", icon: "check", label: "Doable this weekend" }, img: "cafes.png",
+      facts: [["bus", "Travel", "7h bus + cab"], ["rupee", "Cost", "₹4,100 each"], ["sun", "Weather", "13°C clear"]], why: "The quiet side of Mussoorie. Bakeries, bookshops and a flat loop walk through the deodars." },
   ],
   past: [{ title: "Neemrana Fort · Sep", sub: "Rate it & add photos — helps the next traveller", img: "heritage.png" }],
   empty: {
@@ -437,8 +346,8 @@ export const gems = [
       { label: "Roads", a: "Narrow, slow", b: "Good", win: "b" },
     ],
     route: { distance: "320 km · 7h drive", via: "Delhi NCR → Chakrata via Dehradun" },
-    review: { initials: "RS", handle: "@riya.wanders", quote: "“Mall Road is packed after 5 pm — walk Gilbert Trail in the morning instead. Bus was on time.”", meta: "Went 4 days ago · from Delhi · 3 friends" },
-    photos: 12, total: "₹14,000 for 4",
+    review: { initials: "RS", handle: "@riya.wanders", quote: "“Start for Tiger Falls by 10, the last stretch is a 20-minute walk down. Carry cash, ATMs are rare.”", meta: "Went 4 days ago · from Delhi · 3 friends" },
+    gallery: ["waterfalls.png", "adventure.png", "hills.png", "chill.png"],
   },
   {
     id: "kanatal", name: "Kanatal, Uttarakhand", short: "Kanatal", img: "adventure.png",
@@ -456,7 +365,7 @@ export const gems = [
     ],
     route: { distance: "300 km · 7h drive", via: "Delhi NCR → Kanatal via Rishikesh" },
     review: { initials: "NK", handle: "@trailsbyneha", quote: "“Sunrise from the ridge camp was the best part. Carry a warm layer — it drops to 4°C at night.”", meta: "Went 1 week ago · from Gurugram · 4 friends" },
-    photos: 9, total: "₹15,600 for 4",
+    gallery: ["adventure.png", "hills.png", "kasauli-4.png", "chill.png"],
   },
   {
     id: "mukteshwar", name: "Mukteshwar, Uttarakhand", short: "Mukteshwar", img: "beaches.png",
@@ -474,7 +383,7 @@ export const gems = [
     ],
     route: { distance: "345 km · 8h drive", via: "Delhi NCR → Mukteshwar via Haldwani" },
     review: { initials: "KS", handle: "@kabir.outdoors", quote: "“Book the overnight Volvo to Haldwani — the cab up the hill takes another 2.5 hours.”", meta: "Went 6 days ago · from Noida · 2 friends" },
-    photos: 7, total: "₹16,800 for 4",
+    gallery: ["beaches.png", "spiritual.png", "hills.png", "chill.png"],
   },
   {
     id: "tijara", name: "Tijara Fort, Rajasthan", short: "Tijara", img: "heritage.png",
@@ -492,7 +401,7 @@ export const gems = [
     ],
     route: { distance: "110 km · 3h drive", via: "Delhi NCR → Tijara via NH 48" },
     review: { initials: "MG", handle: "@meera.goes", quote: "“Go for the sunset from the top terrace. Weekday rates are almost half.”", meta: "Went 3 days ago · from Delhi · 4 friends" },
-    photos: 10, total: "₹12,800 for 4",
+    gallery: ["heritage.png", "kasauli-4.png", "cafes.png", "chill.png"],
   },
 ];
 
@@ -501,12 +410,12 @@ export const reelCheck = {
   found: {
     name: "Kasol, Himachal", reels: 3,
     rows: [
-      { icon: "clockLine", label: "Travel", value: "7h from Delhi" },
-      { icon: "rupee", label: "Cost", value: "₹3,500 each" },
+      { icon: "clockLine", label: "Travel", value: "11h overnight bus", warn: true },
+      { icon: "rupee", label: "Cost", value: "₹4,900 each" },
       { icon: "sun", label: "Weather", value: "14°C sunny" },
       { icon: "users", label: "Crowd", value: "Very low" },
     ],
-    hint: "Leave Friday 9 pm by overnight bus — you’ll be back by Sunday night.",
+    hint: "Too far for two days. The long weekend on 31 Oct gives you enough time, with 0 leaves.",
   },
 };
 
@@ -518,7 +427,6 @@ export const profilePage = {
     { id: "prefs", icon: "sliders", title: "Weekend preferences", sub: "Vibe, budget, how offbeat" },
     { id: "city", icon: "mapPin", title: "Starting city", sub: "Delhi NCR" },
     { id: "notifs", icon: "bell", title: "Notifications", sub: "Long weekends, weather changes" },
-    { id: "lang", icon: "chat", title: "Language", sub: "English · हिंदी" },
     { id: "help", icon: "info", title: "Help & feedback", sub: "Tell us what to improve" },
   ],
 };

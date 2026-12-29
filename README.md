@@ -157,8 +157,6 @@ option rows — on the Flow-4 tokens (success + gem colours, H3, Data/Price).
 | 6 | `20 My Trips` (+ shared / link copied / other app, Ideas, Ideas · just saved, Ideas · empty, Past) | **Upcoming · Ideas · Past** tabs, rain nudge, "We picked" waiting row, drafts, hearted ideas with un-heart + Undo, **empty state**, past trip |
 
 - Swaps, moves and removals persist in `store.js` and every one is undoable.
-- The **Trips** tab in the bottom nav is now live (Home ↔ Trips); Explore and
-  Profile stay "coming soon".
 - The toast is now the design-system snackbar (full-width dark card, optional
   icon + action) everywhere in the app.
 - Swap ideas for stops other than Gilbert Trail are plausible sample data (the
@@ -204,11 +202,21 @@ option rows — on the Flow-4 tokens (success + gem colours, H3, Data/Price).
   reasons, review, train/stay and a **Save to Trips** action.
 - Cheapest / Hidden gem tags use the DS rupee and sparkle icons.
 
-### Still "coming soon" (outside the designed screens)
+### Trip party, voice and the former "coming soon" list
 
-Small leaf actions the Figma doesn't define a screen for — e.g. notification
-settings, language, photo gallery, cost breakdown, Change bus/stay, Add a stop.
-Each gives a toast rather than a dead tap.
+- **Who's coming drives the wording.** `trip.js` is the single source for company,
+  headcount, dates and budget. Solo and Partner have no people counter; Solo skips
+  the "ask my group" step and sees totals, not "per person".
+- **Each place has its own plan** (`plans.js`): Kasauli, Lansdowne, Chakrata. The
+  price is always the sum of the stops, so swaps and the breakdown agree.
+- **Voice:** the mic opens a listening sheet, then the AI edits the plan.
+- **Now built** (`sheets.js`): change bus / stay, add a stop, cost breakdown, share,
+  Top 3 sorting, notifications, settings, preferences, starting city, photo gallery,
+  idea details, resume draft, rate a trip, feedback, sign in.
+
+**Simulated:** voice (a scripted phrase, the microphone is never used), AI edits
+(keyword rules), WhatsApp sending, sign-in, prices, weather and reviews.
+**Real:** Maps links, Copy link, and everything saved on the device.
 
 ---
 
