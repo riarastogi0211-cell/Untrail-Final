@@ -219,6 +219,7 @@ export function infoBanner(text) {
 /** Bottom sheet over a dimmed backdrop. Returns { el, close }. */
 export function openSheet({ title, titleId, body = [], onClose, closeButton = false } = {}) {
   const host = document.getElementById("app");
+  if (toastLayer) toastLayer.replaceChildren(); // a leftover toast would cover the sheet
   const backdrop = el("div", { class: "sheet-backdrop" });
   const sheet = el("section", {
     class: "sheet",
@@ -403,7 +404,7 @@ export function toast(message, { duration = 2500, icon: ic, action } = {}) {
     t.style.pointerEvents = "auto";
     duration = Math.max(duration, 4500); // give time to undo
   }
-  toastLayer.append(t);
+  toastLayer.replaceChildren(t); // one at a time, so Undo always means the latest change
   requestAnimationFrame(() => t.classList.add("is-in"));
   const remove = () => {
     t.classList.remove("is-in");

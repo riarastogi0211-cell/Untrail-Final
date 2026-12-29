@@ -12,6 +12,7 @@ export function createRouter({ mount, routes }) {
     });
     // dismiss any open sheets/toasts tied to the leaving screen
     mount.querySelectorAll(".sheet-backdrop").forEach((b) => b.remove());
+    mount.querySelectorAll(".toast__action").forEach((a) => a.closest(".toast").remove()); // Undo belongs to the screen it came from
   }
 
   function applyStatusTheme(node) {

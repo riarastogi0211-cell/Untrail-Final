@@ -3072,3 +3072,79 @@
   font-weight: 600;
   color: var(--ut-color-text-on-inverse-link);
 }
+
+/* ================================================================ *
+ * Voice · cost breakdown · reviews · gallery (sheets.js)
+ * ================================================================ */
+.trip-block { display: flex; flex-direction: column; gap: var(--s-3); }
+
+.voice { display: flex; flex-direction: column; align-items: center; gap: var(--s-4); padding: var(--s-4) 0 var(--s-2); text-align: center; }
+.voice__orbwrap { position: relative; width: 132px; height: 132px; display: grid; place-items: center; }
+.voice__orb {
+  position: relative; z-index: 1; width: 84px; height: 84px; display: grid; place-items: center;
+  border-radius: var(--ut-radius-full); background: var(--ut-color-bg-brand); color: #fff;
+  transition: background var(--dur-base) var(--ease-std), color var(--dur-base) var(--ease-std);
+}
+.voice__orb svg { width: 34px; height: 34px; }
+.voice__orb:focus-visible { outline: 3px solid var(--ut-color-bg-gem); outline-offset: 3px; }
+.voice__ring { position: absolute; inset: 24px; border-radius: 50%; background: var(--ut-color-brand); opacity: 0; }
+.voice[data-state="listening"] .voice__ring,
+.voice[data-state="speaking"] .voice__ring { animation: voice-ring 2s var(--ease-out) infinite; }
+.voice__ring--2 { animation-delay: 1s !important; }
+.voice[data-state="paused"] .voice__orb { background: var(--ut-color-bg-muted); color: var(--ut-color-icon-default); }
+@keyframes voice-ring { from { transform: scale(0.95); opacity: 0.28; } to { transform: scale(1.6); opacity: 0; } }
+.voice__status { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ut-color-text-brand); }
+.voice__wave { display: flex; align-items: center; justify-content: center; gap: 4px; height: 44px; }
+.voice__wave span { width: 4px; height: 100%; border-radius: 2px; background: var(--ut-color-brand); transform: scaleY(0.1); transition: transform var(--dur-base) var(--ease-std); }
+.voice[data-state="listening"] .voice__wave span { animation: voice-idle 1.4s ease-in-out infinite; }
+.voice[data-state="speaking"] .voice__wave span { animation: voice-talk 0.7s ease-in-out infinite; }
+@keyframes voice-idle { 0%, 100% { transform: scaleY(0.1); } 50% { transform: scaleY(calc(var(--h) * 0.3)); } }
+@keyframes voice-talk { 0%, 100% { transform: scaleY(calc(var(--h) * 0.25)); } 50% { transform: scaleY(var(--h)); } }
+.voice__heard { min-height: 56px; font-size: 20px; line-height: 28px; font-weight: 600; color: var(--ut-color-text-primary); text-wrap: balance; }
+.voice__heard.is-empty { font-size: 16px; font-weight: 400; color: var(--ut-color-text-tertiary); }
+.voice__try { display: flex; flex-direction: column; gap: var(--s-2); }
+@media (prefers-reduced-motion: reduce) {
+  .voice .voice__ring, .voice .voice__wave span { animation: none !important; }
+  .voice[data-state="speaking"] .voice__wave span { transform: scaleY(var(--h)); }
+}
+
+.cost { display: flex; flex-direction: column; border: 1px solid var(--ut-color-border-subtle); border-radius: var(--ut-radius-md); overflow: hidden; }
+.cost__row { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-4); font-size: 15px; line-height: 22px; border-bottom: 1px solid var(--ut-color-border-subtle); }
+.cost__row:last-child { border-bottom: 0; }
+.cost__ico { flex: 0 0 auto; width: 20px; height: 20px; color: var(--ut-color-icon-subtle); }
+.cost__ico svg { width: 100%; height: 100%; }
+.cost__label { flex: 1; color: var(--ut-color-text-secondary); }
+.cost__val { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; color: var(--ut-color-text-primary); }
+.cost__row--total { background: var(--ut-color-bg-brand-subtle); }
+.cost__row--total .cost__label, .cost__row--total .cost__val { font-weight: 700; color: var(--ut-color-text-brand); }
+.cost__budget { display: flex; align-items: center; gap: var(--s-2); font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ut-color-text-success); }
+.cost__budget .cost__ico { color: inherit; }
+.cost__budget.is-over, .trip-summary__strong.is-over { color: #b42318; }
+
+.swap-opt.is-current { border-color: var(--ut-color-border-brand); background: var(--ut-color-bg-brand-subtle); }
+
+.stars { display: flex; gap: var(--s-2); }
+.star { width: 48px; height: 48px; display: grid; place-items: center; }
+.star svg { width: 34px; height: 34px; fill: transparent; stroke: var(--ut-color-border-strong); stroke-width: 1.6; stroke-linejoin: round; }
+.star.is-on svg { fill: var(--ut-color-bg-gem); stroke: var(--ut-color-bg-gem); }
+.note { width: 100%; padding: var(--s-3) var(--s-4); border: 1px solid var(--ut-color-border-default); border-radius: var(--ut-radius-lg); background: var(--ut-color-bg-surface); color: var(--ut-color-text-primary); font: inherit; font-size: 16px; line-height: 24px; resize: none; }
+.note:focus { outline: 2px solid var(--ut-color-border-brand); outline-offset: -1px; }
+
+.gallery { position: relative; border-radius: var(--ut-radius-lg); overflow: hidden; }
+.gallery__strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.gallery__strip::-webkit-scrollbar { display: none; }
+.gallery__strip img { flex: 0 0 100%; width: 100%; height: 380px; object-fit: cover; scroll-snap-align: start; }
+.gallery__count { position: absolute; right: 12px; bottom: 12px; padding: 4px 10px; border-radius: var(--ut-radius-full); background: rgba(16, 24, 21, 0.7); color: #fff; font-size: 13px; line-height: 18px; font-weight: 600; }
+.gallery__nav { display: flex; justify-content: space-between; }
+.idea__photo { display: block; height: 170px; border-radius: var(--ut-radius-lg); overflow: hidden; }
+.idea__photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.bell { position: relative; }
+.bell.has-new::after { content: ""; position: absolute; top: 9px; right: 10px; width: 9px; height: 9px; border-radius: 50%; background: var(--ut-color-bg-gem); border: 2px solid var(--ut-color-bg-surface); box-sizing: content-box; }
+
+.composer__input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; resize: none; font: inherit; font-size: 16px; line-height: 22px; height: 44px; padding: 0; color: var(--ut-color-text-primary); }
+.composer__input::placeholder { color: var(--ut-color-text-tertiary); }
+.composer__mic.is-send { background: var(--ut-color-bg-brand); color: #fff; }
+.composer__mic.is-send svg { transform: rotate(180deg); }
+/* Solo: only one button left in the pair, so let it fill the row */
+.top3__btns > :only-child { grid-column: 1 / -1; width: 100%; flex: 1; }
