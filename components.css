@@ -3148,3 +3148,6 @@
 .composer__mic.is-send svg { transform: rotate(180deg); }
 /* Solo: only one button left in the pair, so let it fill the row */
 .top3__btns > :only-child { grid-column: 1 / -1; width: 100%; flex: 1; }
+/* Top 3 cards sit in their own list so they can be re-sorted */
+.top3__list { display: flex; flex-direction: column; gap: var(--s-4); }
+.top3__list > .result { flex: 0 0 auto; }
