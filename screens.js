@@ -1823,12 +1823,7 @@ export function Explore(_params, router) {
     el("button", { class: "icon-btn icon-btn--onphoto", "aria-label": "Back", html: icons.arrowLeft, onClick: () => router.back() }),
   ]);
   // One personalised feed, no filter tabs (demo content stands in for the onboarding match).
-  top.append(
-    el("div", { class: "reel-title" }, [
-      el("h1", { class: "reel-title__main", text: "For you" }),
-      el("p", { class: "reel-title__sub", text: "Based on your answers" }),
-    ])
-  );
+  top.append(el("h1", { class: "reel-title", text: "For you" }));
 
   function reel(g, i, total) {
     let saved = getIdeaIds().includes(g.id);
