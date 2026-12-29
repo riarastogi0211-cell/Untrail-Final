@@ -496,12 +496,6 @@ export const gems = [
   },
 ];
 
-export const feedTabs = [
-  { id: "foryou", label: "For you" },
-  { id: "under6", label: "Under 6h" },
-  { id: "under4k", label: "Under ₹4k" },
-];
-
 export const reelCheck = {
   sampleLink: "instagram.com/reel/C8xQ2wLp3",
   found: {

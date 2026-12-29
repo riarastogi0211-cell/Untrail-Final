@@ -56,7 +56,6 @@ import {
   sharePlan,
   myTrips,
   gems,
-  feedTabs,
   reelCheck,
   profilePage,
 } from "./data.js";
@@ -1817,29 +1816,19 @@ function setIdeaSaved(id, saved) {
 /* ---------------- 24 · Hidden gems feed (Explore tab) ---------------- */
 export function Explore(_params, router) {
   const screen = el("section", { class: "screen-reel", dataset: { sb: "reel" } }); // full-bleed, like the Figma
-  let tab = "foryou";
 
   const feed = el("div", { class: "reel-feed", "aria-label": "Hidden gems", role: "feed" });
 
   const top = el("div", { class: "reel-top" }, [
     el("button", { class: "icon-btn icon-btn--onphoto", "aria-label": "Back", html: icons.arrowLeft, onClick: () => router.back() }),
   ]);
-  const tabsRow = el("div", { class: "reel-tabs", role: "tablist" });
-  const tabBtns = feedTabs.map((t) => {
-    const b = el("button", { class: `reel-tab${t.id === tab ? " is-active" : ""}`, role: "tab", "aria-selected": t.id === tab ? "true" : "false", text: t.label });
-    b.addEventListener("click", () => {
-      tab = t.id;
-      tabBtns.forEach((x, i) => { const on = feedTabs[i].id === tab; x.classList.toggle("is-active", on); x.setAttribute("aria-selected", on ? "true" : "false"); });
-      render();
-      feed.scrollTo({ top: 0 });
-    });
-    return b;
-  });
-  tabBtns.forEach((b) => tabsRow.append(b));
-  top.append(tabsRow);
-
-  const list = () =>
-    gems.filter((g) => (tab === "under6" ? g.hours < 6 : tab === "under4k" ? g.price < 4000 : true));
+  // One personalised feed, no filter tabs (demo content stands in for the onboarding match).
+  top.append(
+    el("div", { class: "reel-title" }, [
+      el("h1", { class: "reel-title__main", text: "For you" }),
+      el("p", { class: "reel-title__sub", text: "Based on your answers" }),
+    ])
+  );
 
   function reel(g, i, total) {
     let saved = getIdeaIds().includes(g.id);
@@ -1892,11 +1881,7 @@ export function Explore(_params, router) {
     ]);
   }
 
-  function render() {
-    const items = list();
-    feed.replaceChildren(...items.map((g, i) => reel(g, i, items.length)));
-  }
-  render();
+  feed.replaceChildren(...gems.map((g, i) => reel(g, i, gems.length)));
 
   screen.append(feed, top);
   return screen;
